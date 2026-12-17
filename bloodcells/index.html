@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood cell detection with YOLOv8 · Heba Khattab</title>
+<meta name="description" content="Upload a blood smear image and a custom-trained YOLOv8 model finds and counts red cells, white cells and platelets, right in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../#work">← Heba Khattab</a>
+    <a class="code" href="https://github.com/hebakhattabGIS/BCCD_YOLO">Code on GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="kind">Computer vision · YOLOv8</span>
+  <h1>Blood cell detection</h1>
+  <p class="intro">Upload a microscope image of a blood smear. A YOLOv8 model I trained on a Roboflow blood cell dataset finds and counts red blood cells (RBC), white blood cells (WBC) and platelets. It runs entirely in your browser, so your image is never uploaded anywhere.</p>
+
+  <div class="app">
+    <section class="panel controls" aria-label="Settings">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <span class="drop-title">Choose an image</span>
+        <span class="drop-sub">or drop it here (JPG or PNG)</span>
+      </label>
+
+      <fieldset>
+        <legend>Cell types to detect</legend>
+        <div class="checks" id="classes"></div>
+      </fieldset>
+
+      <label class="slider">Confidence threshold <output id="confOut">0.25</output>
+        <input type="range" id="conf" min="0.05" max="0.95" step="0.05" value="0.25">
+      </label>
+      <label class="slider">Overlap (IoU) threshold <output id="iouOut">0.50</output>
+        <input type="range" id="iou" min="0.1" max="0.95" step="0.05" value="0.5">
+      </label>
+
+      <div class="checks">
+        <label><input type="checkbox" id="showLabels" checked> Show labels</label>
+        <label><input type="checkbox" id="showConf"> Show confidence</label>
+      </div>
+
+      <p class="status" id="status" role="status">Loading the model…</p>
+    </section>
+
+    <section class="panel result" aria-label="Detections">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="canvas" width="640" height="480" aria-label="Image with detected cells"></canvas>
+        <p class="placeholder" id="placeholder">Your image and its detections will show here.</p>
+      </div>
+      <p class="summary" id="summary"></p>
+      <div class="counts" id="counts"></div>
+      <details id="detailsBox" hidden>
+        <summary>Detection details</summary>
+        <div class="table-wrap"><table id="table"><thead><tr><th>Cell type</th><th>Confidence</th><th>x1</th><th>y1</th><th>x2</th><th>y2</th></tr></thead><tbody></tbody></table></div>
+        <button class="btn" type="button" id="csv">Download detections (CSV)</button>
+      </details>
+    </section>
+  </div>
+
+  <p class="note">Demo for educational purposes only, not a diagnostic tool. Counts can be off, especially where cells overlap.</p>
+</main>
+
+<footer class="wrap"><a href="../#work">← Back to all work</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
